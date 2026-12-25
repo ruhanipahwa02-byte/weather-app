@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search for a city to see its current weather and 5-day forecast.">
+  <title>Weather</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛅</text></svg>">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Weather</h1>
+
+    <form id="search-form">
+      <label for="city-input">City</label>
+      <div class="search-row">
+        <input id="city-input" type="search" placeholder="e.g. Mumbai" autocomplete="off" autofocus>
+        <button type="submit">Search</button>
+      </div>
+    </form>
+
+    <!-- Start, loading and error messages. Screen readers announce changes. -->
+    <p id="status" role="status" aria-live="polite">Search for a city to see its weather.</p>
+
+    <!-- Filled in by script.js after a successful search -->
+    <div id="result" hidden>
+      <section class="current" aria-labelledby="place">
+        <div class="current-main">
+          <h2 id="place"></h2>
+          <p id="region"></p>
+          <p id="temperature"></p>
+          <p id="condition"></p>
+        </div>
+        <dl>
+          <div><dt>Feels like</dt><dd id="feels-like"></dd></div>
+          <div><dt>Humidity</dt><dd id="humidity"></dd></div>
+          <div><dt>Wind</dt><dd id="wind"></dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="forecast-title">
+        <h2 id="forecast-title">5-day forecast</h2>
+        <ol id="forecast"></ol>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>
+  </footer>
+
+  <!-- One forecast day. script.js copies this five times. -->
+  <template id="day-template">
+    <li>
+      <span class="day-name"></span>
+      <span class="day-icon" aria-hidden="true"></span>
+      <span class="day-label"></span>
+      <span class="day-temps"><strong class="day-high"></strong> <span class="day-low"></span></span>
+      <span class="day-rain"></span>
+    </li>
+  </template>
+</body>
+</html>
